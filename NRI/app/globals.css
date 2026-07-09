@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+
+  body {
+    @apply bg-white text-gray-900 font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/20 shadow-glass;
+  }
+
+  .glass-card-dark {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10 shadow-glass;
+  }
+
+  .premium-gradient {
+    background: linear-gradient(135deg, #0F3D91 0%, #1a5cd4 50%, #2a6fdf 100%);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #F6B100 0%, #ffd700 50%, #ffec8b 100%);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-primary-300;
+  }
+
+  .text-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-secondary-400 to-yellow-400;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 xl:px-12 py-16 md:py-24;
+  }
+
+  .container-premium {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-premium;
+  }
+
+  .image-zoom {
+    @apply overflow-hidden rounded-2xl;
+  }
+
+  .image-zoom img {
+    @apply transition-transform duration-700 ease-out group-hover:scale-110;
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Masonry Layout */
+.masonry-grid {
+  columns: 1;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    columns: 3;
+  }
+}
+
+@media (min-width: 1280px) {
+  .masonry-grid {
+    columns: 4;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0F3D91;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0c3277;
+}
+
+/* Lightbox overlay */
+.lightbox-overlay {
+  @apply fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.lightbox-image {
+  max-height: 90vh;
+  max-width: 90vw;
+  object-fit: contain;
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Navigation link underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #F6B100;
+  transition: width 0.3s ease-out;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Stat card */
+.stat-card {
+  @apply relative overflow-hidden rounded-2xl p-6;
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0F3D91, #F6B100);
+}
+
+/* Glass morphism for navbar */
+.navbar-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(15, 61, 145, 0.08);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
+  background: linear-gradient(135deg, #0F3D91 0%, #1a5cd4 100%);
+}
+
+.btn-primary:hover {
+  @apply -translate-y-0.5;
+  box-shadow: 0 8px 25px rgba(15, 61, 145, 0.3);
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
+  background: linear-gradient(135deg, #F6B100 0%, #d99c00 100%);
+}
+
+.btn-secondary:hover {
+  @apply -translate-y-0.5;
+  box-shadow: 0 8px 25px rgba(246, 177, 0, 0.3);
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-300;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  color: white;
+}
+
+.btn-outline:hover {
+  @apply -translate-y-0.5;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: white;
+}
+
+/* Selection */
+::selection {
+  background: rgba(15, 61, 145, 0.2);
+}
